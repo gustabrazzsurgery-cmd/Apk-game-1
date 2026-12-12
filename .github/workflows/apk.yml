@@ -20,6 +20,7 @@ jobs:
           mkdir -p www assets
           cp index.html www/index.html
           cp icone.png assets/icon-only.png
+          cp icone.png assets/icon-foreground.png
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npm install -D @capacitor/assets
@@ -35,7 +36,8 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "../Forja de Castelos.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: Forja-de-Castelos-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Forja de Castelos
+          path: Forja de Castelos.apk
